@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>МотоДиагностика PRO - Профессиональный подбор мотоциклов</title>
+    
+    <!-- PWA мета-теги -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="МотоДиагностика PRO">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#6366F1">
+    <meta name="description" content="Профессиональная диагностика и подбор мотоциклов">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM2MzY2RjEiLz4KPHN2ZyB4PSI0OCIgeT0iNDgiIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAxMk0xMiA2TDEyIDE4TTYgMTJIMThaIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cjwvc3ZnPgo=">
+    
+    <!-- Подключение CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка -->
+        <header class="app-header">
+            <h1>🏍️ МотоДиагностика PRO</h1>
+            <p>Профессиональный подбор и диагностика мотоциклов</p>
+            <button class="theme-toggle-header" id="themeToggleHeader" aria-label="Переключить тему">🌓</button>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="report">
+                <span class="tab-icon">📊</span>
+                <span class="tab-text">Отчет</span>
+            </button>
+            <button class="nav-tab" data-tab="client-report">
+                <span class="tab-icon">📋</span>
+                <span class="tab-text">Отчет клиенту</span>
+            </button>
+            <button class="nav-tab" data-tab="inspections">
+                <span class="tab-icon">📅</span>
+                <span class="tab-text">Проверки</span>
+            </button>
+            <button class="nav-tab" data-tab="database">
+                <span class="tab-icon">🗃️</span>
+                <span class="tab-text">База</span>
+            </button>
+            <button class="nav-tab" data-tab="stats">
+                <span class="tab-icon">📈</span>
+                <span class="tab-text">Статистика</span>
+            </button>
+            <button class="nav-tab" data-tab="settings">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-text">Настройки</span>
+            </button>
+        </nav>
+
+        <!-- Вкладка ОТЧЕТ -->
+        <div id="report-tab" class="tab-content active">
+            <!-- Существующее содержимое вкладки отчет -->
+        </div>
+
+        <!-- Вкладка ОТЧЕТ КЛИЕНТУ -->
+        <div id="client-report-tab" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">📋 Профессиональный отчет для клиента</h2>
+                <p style="margin-bottom: 20px; color: var(--text-light);">
+                    Создайте красивый PDF отчет с фотографиями для вашего клиента
+                </p>
+
+                <!-- Загрузка аукционных листов -->
+                <div class="section-title">📄 Аукционные листы и документы</div>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="auction_lot_file">Загрузить аукционный лист (PDF или изображение)</label>
+                        <input type="file" id="auction_lot_file" name="auction_lot_file" 
+                               accept=".pdf,.jpg,.jpeg,.png,.gif" 
+                               data-tooltip="Загрузите аукционный лист в формате PDF или изображение (максимум 10MB)">
+                        <div class="upload-hint">Максимальный размер файла: 10MB. Разрешены PDF, JPG, PNG, GIF</div>
+                    </div>
+                    <div id="auctionLotPreview" class="file-preview hidden"></div>
+                </div>
+
+                <!-- Данные для клиентского отчета -->
+                <div class="section-title">👤 Данные для отчета клиенту</div>
+                <div class="card">
+                    <div class="client-info-grid">
+                        <div class="form-group">
+                            <label for="client_name">Имя клиента</label>
+                            <input type="text" id="client_name" name="client_name" 
+                                   placeholder="Введите имя клиента"
+                                   data-tooltip="Имя клиента для персонализации отчета">
+                        </div>
+                        <div class="form-group">
+                            <label for="client_phone">Телефон клиента</label>
+                            <input type="tel" id="client_phone" name="client_phone" 
+                                   placeholder="+7 (900) 123-45-67"
+                                   data-tooltip="Телефон клиента для связи">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="client_notes">Дополнительные заметки для клиента</label>
+                        <textarea id="client_notes" name="client_notes" rows="4" 
+                                  placeholder="Дополнительная информация, рекомендации, особенности мотоцикла..."
+                                  data-tooltip="Произвольный текст, который будет включен в отчет для клиента"></textarea>
+                    </div>
+                </div>
+
+                <!-- Загрузка фотографий (ОБНОВЛЕННАЯ СЕКЦИЯ) -->
+                <div class="section-title">📷 Фотографии для отчета</div>
+                <div class="card">
+                    <div class="photos-count-indicator">
+                        <span>Загружено фото: <span id="photoCount">0</span>/100</span>
+                        <button class="clear-photos-btn" onclick="app.clearAllPhotos()" id="clearAllPhotosBtn">
+                            🗑️ Очистить все
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client_photos">Загрузить фотографии мотоцикла (максимум 100)</label>
+                        <div class="client-photos-upload" onclick="document.getElementById('client_photos').click()">
+                            <div class="upload-icon">📸</div>
+                            <div class="upload-text">Нажмите для загрузки фотографий</div>
+                            <div class="upload-hint">Перетащите файлы сюда или нажмите для выбора</div>
+                            <div class="upload-hint">Максимум 100 фото, каждое до 5MB</div>
+                            <div class="upload-hint">Поддерживаются: JPG, PNG, GIF, WebP</div>
+                        </div>
+                        <input type="file" id="client_photos" name="client_photos" 
+                               accept=".jpg,.jpeg,.png,.gif,.webp" multiple 
+                               style="display: none;"
+                               data-tooltip="Загрузите до 100 фотографий мотоцикла для включения в отчет">
+                    </div>
+                    <div id="clientPhotosPreview" class="photos-preview"></div>
+                </div>
+
+                <!-- Кнопка генерации PDF -->
+                <button type="button" class="btn btn-success" id="generatePdfBtn" 
+                        data-tooltip="Сгенерировать красивый PDF отчет с фотографиями для клиента">
+                    📄 Сгенерировать PDF отчет для клиента
+                </button>
+
+                <!-- Предупреждение -->
+                <div class="alert alert-info mt-20">
+                    <strong>💡 Совет:</strong> Для генерации отчета сначала заполните основную информацию во вкладке "Отчет", 
+                    затем загрузите фотографии и нажмите кнопку выше. Отчет откроется в новом окне для печати или сохранения как PDF.
+                </div>
+            </div>
+        </div>
+
+        <!-- Остальные вкладки остаются без изменений -->
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="scroll-to-top" id="scrollToTopBtn" aria-label="Наверх" data-tooltip="Вернуться к началу страницы">↑</button>
+
+    <!-- Модальное окно для просмотра отчета -->
+    <div id="reportModal" class="modal hidden">
+        <!-- Существующее содержимое модального окна -->
+    </div>
+
+    <!-- Модальное окно для просмотра всех фото (НОВОЕ) -->
+    <div id="allPhotosModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 90vw; max-height: 90vh;">
+            <div class="modal-header">
+                <h3>📷 Все фотографии</h3>
+                <button class="modal-close" onclick="document.getElementById('allPhotosModal').classList.add('hidden')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="all-photos-grid" id="allPhotosGrid">
+                    <!-- Фото будут добавлены сюда динамически -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="app.clearAllPhotos(); document.getElementById('allPhotosModal').classList.add('hidden')">
+                    🗑️ Удалить все фото
+                </button>
+                <button class="btn" onclick="document.getElementById('allPhotosModal').classList.add('hidden')">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Индикатор сохранения -->
+    <div class="save-indicator" id="saveIndicator">💾 Сохранено</div>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Подключение JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
